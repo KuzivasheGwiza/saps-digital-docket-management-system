@@ -1,8 +1,12 @@
 # SAPS Digital Docket Management System
 
-SAPS DDMS is a University of Pretoria / Boxfusion-collaboration academic capstone prototype exploring a secure, auditable digital alternative to fragmented, paper-heavy docket processes. It brings docket registration, investigation, evidence, people, court outcomes, reporting, and operational recovery into a role-based web application.
+SAPS DDMS is a University of Pretoria team capstone developed with Boxfusion. The prototype lets officers register a docket, assign an investigator and follow the case through to a court outcome.
 
-> Portfolio project: this repository demonstrates a proposed digital docket solution and is not an official public SAPS service. All demonstration information should be synthetic.
+I was the primary full-stack developer for **Administration, User and Docket Management**. One example is the [allocation workflow](SAPS.DDMS.API/Services/IDocketService.cs), which checks the docket status, station, officer eligibility and workload before assigning a case.
+
+[My contribution](#my-contribution) · [Screenshots](#screenshots) · [Case study](docs/CASE_STUDY.md) · [Local setup](docs/SETUP.md)
+
+> This is an academic prototype. It has no official SAPS deployment. Use fictional data for demonstrations.
 
 ## Overview
 
@@ -45,7 +49,7 @@ The solution contains three projects:
 | --- | --- |
 | ![System Administrator user management screen](docs/images/user-management.png) | ![Province, city and station hierarchy](docs/images/station-hierarchy.png) |
 
-See the [frontend screenshot gallery](SAPS.DDMS.Frontend/README.md#screenshot-gallery) for the full docket-creation sequence and person management. Visible names, personnel identifiers, and contact details have been covered in these captures. They show the application interface, not a production deployment; review the remaining case content before publishing the repository.
+The [frontend screenshot gallery](SAPS.DDMS.Frontend/README.md#screenshot-gallery) shows the docket creation process and person management. The screenshots show the prototype with names, personnel identifiers and contact details masked.
 
 ## Technologies
 
@@ -59,9 +63,9 @@ See the [frontend screenshot gallery](SAPS.DDMS.Frontend/README.md#screenshot-ga
 | Testing | xUnit, Vitest, Angular testing utilities, EF Core InMemory |
 | Deployment | Docker Compose, Nginx, environment-based configuration |
 
-## My contribution — Administration, User and Docket Management
+## My contribution
 
-This was a **University of Pretoria team capstone developed in collaboration with Boxfusion**. I was the **primary full-stack developer responsible for coding three subsystems** within the larger prototype: **Administration, User and Docket Management**. This does not mean I was the overall technical lead or personally implemented every subsystem.
+I implemented the following three subsystems in Angular and ASP.NET Core, using Entity Framework Core and SQL Server.
 
 | Subsystem | My implementation scope | Documented use cases |
 | --- | --- | ---: |
@@ -69,11 +73,7 @@ This was a **University of Pretoria team capstone developed in collaboration wit
 | User | Login, password creation/change/recovery, user profile, feedback, logout and FAQ access | 8 |
 | Docket Management | Docket creation, retrieval, updates, archival, allocation and allocation review | 6 |
 
-Together, these areas cover **24 use cases in the team's specification**. This count describes documented functional scope; it is not a claim that all 24 use cases were separately tested or deployed in production.
-
-I developed Angular / TypeScript interfaces and ASP.NET Core Web API / C# functionality integrated with Entity Framework Core and Microsoft SQL Server. My work translated use cases into validation, authorization, account and docket state-management workflows, including role-aware permissions and docket-allocation rules.
-
-**My hands-on API testing was manual testing through Swagger UI (OpenAPI).** This repository also contains automated-test projects and test commands; their presence does not mean I personally authored or executed those tests. Other team-level capabilities, including Reports, are described in the Features section, **not** presented as my subsystem ownership.
+The team specification covers **24 use cases** across these subsystems. I used Swagger UI to test API responses manually. The wider team project also includes reporting, evidence management and automated test suites.
 
 For the business problem, scope and evidence, see the [project case study](docs/CASE_STUDY.md), [use-case map](docs/FEATURE_SCOPE.md) and [safe demo walkthrough](docs/DEMO_PLAN.md).
 
@@ -89,7 +89,7 @@ For the business problem, scope and evidence, see the [project case study](docs/
 ### Install dependencies
 
 ```powershell
-git clone <repository-url> SAPS-DDMS
+git clone https://github.com/KuzivasheGwiza/saps-digital-docket-management-system.git SAPS-DDMS
 cd SAPS-DDMS
 dotnet tool restore
 dotnet restore SAPS-DDMS.sln
@@ -140,7 +140,7 @@ npm run build
 npm audit
 ```
 
-The repository includes automated-test projects and build checks; these describe available project tooling, not my personal hands-on testing. My manual API checks used Swagger UI. Results may change as the project evolves.
+The [CI workflow](.github/workflows/ci.yml) builds the API and Angular application and runs the backend and frontend tests. The commands above also include a local dependency audit.
 
 ## Deployment and data safety
 
