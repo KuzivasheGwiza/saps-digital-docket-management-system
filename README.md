@@ -8,6 +8,14 @@ I was the primary full-stack developer for **Administration, User and Docket Man
 
 > This is an academic prototype. It has no official SAPS deployment. Use fictional data for demonstrations.
 
+## Docket walkthrough
+
+[Watch the 30-second tour (MP4)](https://raw.githubusercontent.com/KuzivasheGwiza/saps-digital-docket-management-system/main/docs/media/SAPS-Walkthrough.mp4) · [View individual screens](#screenshots)
+
+Follow the process from setting user permissions to registering an incident and assigning a docket. The tour uses six masked screenshots from the academic prototype.
+
+![Docket workflow from user access to officer allocation](docs/media/SAPS-Walkthrough.gif)
+
 ## Overview
 
 Paper files and disconnected systems make it difficult to know who owns a docket, where evidence is stored, which actions were taken, and whether deadlines were met. SAPS DDMS gives authorized personnel a shared operational record with controlled access, validation, audit history, and recovery tools.
