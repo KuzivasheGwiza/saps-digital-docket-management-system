@@ -12,7 +12,7 @@ The Angular CLI and Entity Framework CLI are project-managed; global installatio
 ## 1. Clone and restore
 
 ```powershell
-git clone <repository-url> SAPS-DDMS
+git clone https://github.com/KuzivasheGwiza/saps-digital-docket-management-system.git SAPS-DDMS
 cd SAPS-DDMS
 dotnet tool restore
 dotnet restore SAPS-DDMS.sln
