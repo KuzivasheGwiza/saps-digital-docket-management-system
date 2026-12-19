@@ -1,0 +1,25 @@
+# Only application build inputs belong in the Docker context.
+*
+!SAPS.DDMS.API/
+!SAPS.DDMS.Frontend/
+**/.env
+**/.env.*
+**/bin
+**/obj
+**/dist
+**/node_modules
+**/.angular
+**/.vs
+**/uploads
+**/backups
+**/exports
+**/logs
+**/*.bak
+**/*.bacpac
+**/*.mdf
+**/*.ldf
+**/*.pfx
+**/*.pem
+**/*.key
+**/*.user
+**/appsettings.Local.json

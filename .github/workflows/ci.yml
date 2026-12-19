@@ -48,3 +48,20 @@ jobs:
         run: npm run build
       - name: Run repository frontend tests
         run: npm test -- --watch=false
+
+  images:
+    name: Build API and Angular container images
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build both production stages without publishing
+        run: |
+          docker build -f SAPS.DDMS.API/Dockerfile -t ddms-api:check .
+          docker build -f SAPS.DDMS.Frontend/Dockerfile -t ddms-web:check .
+      - name: Check the frontend entry point and API assembly
+        run: |
+          docker run --rm --entrypoint sh ddms-web:check -ec 'test -s /usr/share/nginx/html/index.html'
+          docker run --rm --entrypoint sh ddms-api:check -ec 'test -s /app/SAPS.DDMS.API.dll'

@@ -45,12 +45,19 @@ public class ServerValidationTests
         Assert.Contains(errors, error => error.MemberNames.Contains(nameof(dto.Quantity)));
     }
 
-    [Fact]
-    public void ShortLegacyIdNumber_IsMaskedWithoutThrowing()
+    [Theory]
+    [InlineData(null, null)]
+    [InlineData("", null)]
+    [InlineData("   ", null)]
+    [InlineData("123", "XXX")]
+    [InlineData("1234", "XXXX")]
+    [InlineData("12345", "XXX-XXXX-2345")]
+    [InlineData("1234567890123", "XXX-XXXX-0123")]
+    public void MaskedId_HidesShortIdentifiersAndRevealsAtMostFourDigits(string? id, string? expected)
     {
-        var response = new PersonResponseDto { IDNumber = "123" };
+        var response = new PersonResponseDto { IDNumber = id };
 
-        Assert.Equal("XXX", response.MaskedIDNumber);
+        Assert.Equal(expected, response.MaskedIDNumber);
     }
 
     [Fact]
