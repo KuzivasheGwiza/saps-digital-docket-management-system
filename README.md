@@ -1,5 +1,7 @@
 # SAPS Digital Docket Management System
 
+[![Repository checks](https://github.com/KuzivasheGwiza/saps-digital-docket-management-system/actions/workflows/ci.yml/badge.svg)](https://github.com/KuzivasheGwiza/saps-digital-docket-management-system/actions/workflows/ci.yml)
+
 SAPS DDMS is a University of Pretoria team capstone developed with Boxfusion. The prototype lets officers register a docket, assign an investigator and follow the case through to a court outcome.
 
 I was the primary full-stack developer for **Administration, User and Docket Management**. One example is the [allocation workflow](SAPS.DDMS.API/Services/IDocketService.cs), which checks the docket status, station, officer eligibility and workload before assigning a case.
@@ -148,7 +150,7 @@ npm run build
 npm audit
 ```
 
-The [CI workflow](.github/workflows/ci.yml) builds the API and Angular application and runs the backend and frontend tests. The commands above also include a local dependency audit.
+The [CI workflow](.github/workflows/ci.yml) builds the API and Angular application and runs the backend and frontend tests. The [validation tests](SAPS.DDMS.API.Tests/UseCaseTests/ServerValidationTests.cs) cover identifier masking for empty, short and full-length values. A separate CI job builds both Docker images and checks the compiled entry points without publishing images or connecting to a case database.
 
 ## Deployment and data safety
 
